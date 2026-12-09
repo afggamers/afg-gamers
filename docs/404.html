@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFG Gamers — Afghanistan's First eSports App</title>
+<meta name="description" content="AFG Gamers — PUBG tournaments, live game streaming, chat, gifts and coins in Pashto, Dari and English. Download the free Android app.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #fff; color: #111; text-align: center; }
+  header { padding: 28px 16px 8px; }
+  header img { width: 120px; height: 120px; border-radius: 24px; }
+  h1 { font-size: 34px; letter-spacing: 1px; margin-top: 12px; }
+  h1 span { color: #D52C1F; }
+  .tag { color: #555; font-size: 17px; margin: 10px auto 0; max-width: 520px; line-height: 1.5; padding: 0 16px; }
+  .ps { color: #D52C1F; font-size: 16px; margin-top: 8px; }
+  .btn { display: inline-block; margin-top: 26px; background: #D52C1F; color: #fff; font-size: 19px; font-weight: 700; padding: 15px 42px; border-radius: 999px; text-decoration: none; }
+  .btn:hover { background: #b02318; }
+  .btn.ghost { background: #fff; color: #D52C1F; border: 2px solid #D52C1F; }
+  .meta { color: #777; font-size: 14px; margin-top: 12px; }
+  .card { max-width: 560px; margin: 26px auto 0; padding: 20px 16px; border: 1px solid #eee; border-radius: 20px; }
+  .card h2 { font-size: 20px; margin-bottom: 8px; }
+  .card p { color: #555; line-height: 1.5; }
+  .links { margin: 26px 0 40px; font-size: 16px; }
+  .links a { color: #D52C1F; text-decoration: none; margin: 0 10px; }
+  footer { color: #999; font-size: 13px; padding-bottom: 30px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="https://afg-gamers.blogspot.com/favicon.ico" alt="AFG Gamers logo" onerror="this.style.display='none'">
+  <h1>AFG <span>GAMERS</span></h1>
+  <p class="tag">Afghanistan's first eSports app — PUBG tournaments, live game streaming, chat, gifts and coins in Pashto, Dari and English.</p>
+  <p class="ps">د افغانستان لومړنی ای سپورټس اپ</p>
+</header>
+
+<div id="deep-link" class="card" style="display:none">
+  <h2 id="dl-title">Open in the app</h2>
+  <p id="dl-text">This link opens in the AFG Gamers app.</p>
+  <a id="dl-btn" class="btn" href="#">Open in AFG Gamers</a>
+  <p class="meta">No app yet? Download it below first.</p>
+</div>
+
+<a class="btn" href="https://github.com/maghfoorullah33/afg-gamers/releases/download/v1.0.2/AFG-Gamers-v1.0.2.apk">Download the App — Free</a>
+<p class="meta">Version 1.0.2 &bull; ~100 MB &bull; Android 7 and up &bull; Free</p>
+
+<div class="card">
+  <h2>What is AFG Gamers?</h2>
+  <p>Play PUBG tournaments and win prizes, go live while you play, chat with gamers, send gifts and earn coins and ruby levels. Made in Afghanistan, for Afghan gamers.</p>
+</div>
+
+<div class="links">
+  <a href="https://afg-gamers.blogspot.com/">Blog</a>
+  <a href="https://wa.me/93700930900">WhatsApp Support</a>
+</div>
+
+<footer>AFG Gamers &copy; 2026</footer>
+
+<script>
+  (function () {
+    var m = location.pathname.match(/^\/(post|live)\/([^\/]+)/);
+    if (!m) return;
+    var kind = m[1], id = m[2];
+    var box = document.getElementById('deep-link');
+    var btn = document.getElementById('dl-btn');
+    if (kind === 'post') {
+      document.getElementById('dl-title').textContent = 'Open this post in the app';
+      document.getElementById('dl-text').textContent = 'Tap below to open this post in AFG Gamers.';
+      btn.href = 'afg-gamers://post/' + id;
+    } else {
+      document.getElementById('dl-title').textContent = 'Watch this live stream';
+      document.getElementById('dl-text').textContent = 'Tap below to watch this live stream in AFG Gamers. If the stream has ended, the app will tell you.';
+      btn.href = 'afg-gamers://live/' + id;
+    }
+    box.style.display = 'block';
+  })();
+</script>
+</body>
+</html>
